@@ -1,0 +1,42 @@
+img {
+  display: block; /* 强制图片独占一行 */
+  /* 如果你还想让图片居中，可以加上这些 */
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0.3em
+}
+
+
+body {
+  font-size: 17px;
+}
+
+
+h1 {  #标题
+  font-size: 32px;
+  font-weight: bold;
+}
+
+h2 {  #分点1标题
+  font-size: 28px;
+  color: #5D478B;
+  font-weight: bold;
+  margin-bottom: 0.3em
+}
+
+
+
+.author {
+  font-size: 16px;
+  font-style: italic; /* 添加斜体效果 */
+}
+
+.date {
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 2.5em
+}
+
+table {
+  font-size: 14px;
+}

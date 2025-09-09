@@ -1,0 +1,56 @@
+---
+title: "Hw2_Data Analysis of Gapminder"
+author: "Ruki"
+date: "`r format(Sys.time(), '%Y-%m-%d %H:%M:%S')`"
+output: 
+  html_document: 
+  pdf_document: default
+css: ../My_style.css
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+library(tidyverse)
+library(ggplot2)
+library(gapminder)
+library(wesanderson)
+```
+
+## Introduction
+
+The gapminder includes demographic and economic features data of 1704 countries through out 5 continents from 1952 to 2007. This research will first give a general overview to the data and then expolre correlations between economy, population and life expectancy in several selected countries.
+
+```{r, dev='svg', out.width="90%", warning=FALSE, message=FALSE}
+ggplot(data = gapminder, aes(x = year, y = pop, group = country)) +
+  scale_y_log10() +
+  geom_line(aes(color = continent, size = "Country"), alpha = 0.8) +
+  geom_line(stat = "smooth", method = "loess", 
+            aes(group = continent, size = "Continent"), color = "#5D478B", alpha = 0.8) +
+  scale_size_manual(  name = "Population by:",
+                      values = c("Country" = 0.3, "Continent" = 2)) +
+  facet_wrap(~ continent, nrow = 2) +
+  ylab("Population") + xlab("") + 
+  labs(color = "Pop. by country in:") +
+  theme_minimal()
+
+```
+
+
+## Population & GDP 
+
+
+
+
+```{r, dev='svg', warning=FALSE, message=FALSE}
+ggplot(data = gapminder, aes(x = pop, y = gdpPercap, group = continent)) +
+  geom_line(alpha = 0.5, aes(color = "Country", size = "Country")) +
+  geom_line(stat = "smooth", method = "loess", 
+            aes(group = continent, color = "Continent", size = "Continent"), alpha = 0.5) +
+  xlab("Population") + 
+  ylab("GDP") +
+  ggtitle("Population v.s. GDP") +
+  facet_wrap(~ continent, nrow = 2) +
+   scale_color_manual(name = "Life Exp. for:", values = c("Country" = "black", "Continent" = "#5D478B")) +
+  scale_size_manual(name = "Life Exp. for:", values = c("Country" = 0.25, "Continent" = 3)) +
+  theme_minimal() 
+```

@@ -1,0 +1,97 @@
+---
+title: "Hw1_Data Analysis of Swiss"
+author: "Ruki"
+date: "`r format(Sys.time(), '%Y-%m-%d %H:%M:%S')`"
+output:
+  html_document: default
+  pdf_document: default
+css: ../My_style.css  
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+library(tidyverse)
+library(pander)
+library(modelsummary)
+```
+
+
+## Introduction 
+
+The Swiss Fertility and Socioeconomic Indicators (1888) is a data set provide Standardized fertility measure and socioeconomic indicators for each of 47 French-speaking provinces of Switzerland at about 1888, including 47 observations on 6 variables as described below:
+
+ <span style="color:red;">**<code>Fertility</code>**</span>:  $I_g$, common standardized fertility measure   <br>
+<span style="color:red;">**<code>Agriculture</code>**</span>:  % of males involved in agriculture as occupation   <br>
+<span style="color:red;">**<code>Examination</code>**</span>:  % draftees receiving highest mark on army examination, to some extent represent the level of education  <br>
+<span style="color:red;">**<code>Education</code>**</span>:  % education beyond primary school for draftees   <br>
+<span style="color:red;">**<code>Catholic</code>**</span>:  % of Catholics in the region as opposed to Protestants   <br>
+<span style="color:red;">**<code>Infant.Mortality</code>**</span>:  proportion of Catholics in live births who live less than 1 year    <br>
+
+In this report, first we will conduct an overall descriptive analysis of the data, and then select several groups of variables to explore their interrelationships and causal factors.
+
+<br>
+
+## Description of Data
+
+The table following show the summary statistics of each indicators.
+
+```{r tab.cap = "Summary Statistics of Indicators"}
+knitr::kable(summary(swiss))
+```
+
+And we can see the pairwise scatterplot of 6 variables.
+
+```{r, out.width="80%" }
+pairs(swiss, pch = 19, col = "#5D478B",
+main = "Pairwise comparison of Swiss variables"																	
+)
+```
+
+As can be intuitively  seen in the scatterplot, some correlations can be found between several groups of variables, which will be discuss in the next part.
+
+<br>
+
+## Analysis 
+
+The chart shows a strong negative correlation between educational attainment and fertility. Provinces with a higher coverage of basic education tend to have lower fertility.  <br>
+
+Another indicator of educational attainment is that regions with a higher proportion of high scores on military entrance exams have a smaller percentage of the population engaged in agriculture. This may suggest a negative correlation between educational level and the agricultural population, but it could also simply indicate an inverse relationship between the military-enrolled population and the agricultural population.
+
+```{r, out.width="70%"}
+plot(	Fertility ~ Education, data = swiss, 
+	xlab = "Education(%)",
+	ylab = "Fertility",
+	main = "Education v.s. Fertility",
+	pch = 16, col = "#5D478B") 
+abline(lm(Fertility ~ Education, data = swiss),
+       col = "coral2",
+       lwd = 2)
+```
+
+```{r, out.width="70%"}
+plot(	Agriculture ~ Examination, data = swiss, 
+	xlab = "Examination(%)",
+	ylab = "Agriculture(%)",
+	main = "Examination v.s. Agriculture",
+	pch = 16, col = "#5D478B") 
+abline(lm(Agriculture ~ Examination, data = swiss),
+       col = "coral2",
+       lwd = 2)
+
+```
+<br>
+
+Another interesting pair of variables is *Catholics* and *Fertility*. The scatter plot shows a U-shaped relationship. Fertility is higher in areas with both a very high and a very low proportion of Catholics, with the former having a slightly higher average fertility. In contrast, fertility is very low in areas where Catholics and Protestants are about equally divided. This seems to suggest that the heterogeneity of the community is an important factor hindering fertility.
+
+
+```{r, out.width="70%"}
+plot(	Fertility ~ Catholic, data = swiss, 
+	xlab = "Catholic(%)",
+	ylab = "Fertility",
+	main = "Catholic v.s. Fertility",
+	pch = 16, col = "#5D478B") 
+
+```
+
+
+
