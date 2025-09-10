@@ -1,5 +1,5 @@
 ---
-title: "Hw2_Data Analysis of Gapminder"
+title: "Hw2_Exploration of Gapminder"
 author: "Ruki"
 date: "`r format(Sys.time(), '%Y-%m-%d %H:%M:%S')`"
 output: 
@@ -16,41 +16,70 @@ library(gapminder)
 library(wesanderson)
 ```
 
-## Introduction
+## Description of Data
 
-The gapminder includes demographic and economic features data of 1704 countries through out 5 continents from 1952 to 2007. This research will first give a general overview to the data and then expolre correlations between economy, population and life expectancy in several selected countries.
+The gapminder includes demographic and economic features data of 1704 countries through out 5 continents from 1952 to 2007. This research will first give a general overview to the data and then expolre correlations between economy, population and life expectancy in several selected continents and countries (regions).
 
-```{r, dev='svg', out.width="90%", warning=FALSE, message=FALSE}
-ggplot(data = gapminder, aes(x = year, y = pop, group = country)) +
+<br>
+
+```{r, dev='svg', out.width="80%", warning=FALSE, message=FALSE}
+ggplot(data = gapminder, aes(x = year, y = pop, color = continent, group = country,)) +
   scale_y_log10() +
-  geom_line(aes(color = continent, size = "Country"), alpha = 0.8) +
-  geom_line(stat = "smooth", method = "loess", 
-            aes(group = continent, size = "Continent"), color = "#5D478B", alpha = 0.8) +
+  geom_line(aes(size = "Country"), alpha = 0.8) +
+  geom_line(stat = "smooth", method = "loess",
+            aes(group = continent, size = "Continent"), color = "#5D478B", alpha = 0.65) +
   scale_size_manual(  name = "Population by:",
                       values = c("Country" = 0.3, "Continent" = 2)) +
   facet_wrap(~ continent, nrow = 2) +
-  ylab("Population") + xlab("") + 
-  labs(color = "Pop. by country in:") +
-  theme_minimal()
+  ylab("Population (Logarithmic Scale)") + xlab("") + 
+  ggtitle("Overview of Population") +
+  guides(color = "none") +                #删掉color图例
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 45),
+        legend.position = c(0.9,0.1),
+        plot.title = element_text(size = 14))
 
 ```
 
 
-## Population & GDP 
-
-
-
-
-```{r, dev='svg', warning=FALSE, message=FALSE}
-ggplot(data = gapminder, aes(x = pop, y = gdpPercap, group = continent)) +
-  geom_line(alpha = 0.5, aes(color = "Country", size = "Country")) +
-  geom_line(stat = "smooth", method = "loess", 
-            aes(group = continent, color = "Continent", size = "Continent"), alpha = 0.5) +
-  xlab("Population") + 
-  ylab("GDP") +
-  ggtitle("Population v.s. GDP") +
-  facet_wrap(~ continent, nrow = 2) +
-   scale_color_manual(name = "Life Exp. for:", values = c("Country" = "black", "Continent" = "#5D478B")) +
-  scale_size_manual(name = "Life Exp. for:", values = c("Country" = 0.25, "Continent" = 3)) +
-  theme_minimal() 
+```{r, dev='svg', out.width="80%", warning=FALSE, message=FALSE}
+data_2007 <- gapminder %>% filter(year == 2007)
+ggplot(data = data_2007, aes(x = continent, y = gdpPercap, fill = factor(continent))) +
+  ylab("GDP per capita") + xlab("") +
+geom_boxplot(alpha = 0.3) +
+  theme_minimal(base_size = 12) +
+  ggtitle("GDP Distribution in 2007") +
+  theme(legend.position = "none") +
+  theme(plot.title = element_text(size = 14))
 ```
+
+
+```{r, dev='svg', out.width="80%", warning=FALSE, message=FALSE, include=FALSE}
+Americas_2007 <- gapminder %>% filter(continent == "Americas" & year == 2007)
+Asia_2007 <- gapminder %>% filter(continent == "Asia" & year == 2007)
+Am_As_2007 <- gapminder %>% filter((continent == "Americas" | continent == "Asia") & year == 2007)
+Americas_2007
+Asia_2007
+Am_As_2007
+```
+
+
+```{r, dev='svg', out.width="80%", warning=FALSE, message=FALSE}
+ggplot(data = Am_As_2007, aes(x = pop, y = gdpPercap, color = continent))+
+  scale_x_log10() +
+  scale_y_sqrt() +
+geom_point(size = 2, alpha = 0.8) +
+  theme_minimal(base_size = 12) +
+ 
+  ggtitle("pop v.s. GDP in 2007") +
+  theme(plot.title = element_text(size = 14))
+```
+
+
+
+
+
+
+
+
+
